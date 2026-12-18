@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { salaryTableHtml, salaryNotesHtml } from './src/build/salaryTable.js'
 import { holidayTableHtml } from './src/build/holidayTable.js'
+import { rankTableHtml } from './src/build/rankTable.js'
 
 const root = dirname(fileURLToPath(import.meta.url))
-const pages = ['salary', 'severance', 'annual-leave', 'holidays', 'split', 'privacy']
+const pages = ['salary', 'rank', 'severance', 'annual-leave', 'holidays', 'split', 'privacy']
 const partial = (name) => readFileSync(resolve(root, 'partials', `${name}.html`), 'utf8')
 
 // 빌드할 때 미리 채워 넣는 조각. 검색 엔진과 스크립트가 꺼진 브라우저도 표를 볼 수 있다.
@@ -14,6 +17,7 @@ const generated = {
   'salary-table': salaryTableHtml,
   'salary-notes': salaryNotesHtml,
   'holiday-table': holidayTableHtml,
+  'rank-table': rankTableHtml,
 }
 
 // <!--@header--> 같은 표시를 partials/ 의 조각으로 바꾸고, {{root}} 를 현재 페이지 기준 상대 경로로 바꾼다.
@@ -38,7 +42,8 @@ function partials() {
 
 export default defineConfig({
   base: './',
-  plugins: [partials()],
+  plugins: [partials(), react(), tailwindcss()],
+  resolve: { alias: { '@': resolve(root, 'src') } },
   build: {
     rollupOptions: {
       input: {
@@ -47,5 +52,5 @@ export default defineConfig({
       },
     },
   },
-  test: { include: ['src/**/*.test.js'] },
+  test: { include: ['src/**/*.test.js'], environment: 'node' },
 })

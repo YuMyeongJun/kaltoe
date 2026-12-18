@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!--@head-->
+    <title>내 연봉은 상위 몇 %? 연봉 순위 계산기 | 칼퇴계산기</title>
+    <meta name="description" content="연봉을 넣으면 국세청 근로소득 백분위 자료를 바탕으로 근로소득자 2,107만 명 가운데 상위 몇 %인지 보여 줍니다." />
+    <meta property="og:title" content="내 연봉은 상위 몇 %?" />
+    <meta property="og:description" content="국세청 근로소득 백분위 자료로 내 연봉 순위를 확인합니다." />
+  </head>
+  <body>
+    <!--@header-->
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>내 연봉은 상위 몇 %?</h1>
+        <p>국세청 근로소득 백분위 자료로 근로소득자 2,107만 명 가운데 내 연봉의 순위를 추정합니다.</p>
+      </div>
+
+      <div id="app"><noscript><p class="ledger__empty">이 계산기는 자바스크립트를 켜야 동작합니다. 아래 표는 그대로 볼 수 있습니다.</p></noscript></div>
+
+      <div class="ad" data-ad="inline"></div>
+
+      <section class="section">
+        <h2>상위 구간별 평균 연봉</h2>
+        <!--@rank-table-->
+      </section>
+
+      <section class="section prose">
+        <h2>이 순위를 읽는 법</h2>
+        <ul>
+          <li>국세청은 구간이 시작되는 금액을 공개하지 않고 구간별 평균만 공개합니다. 그래서 순위는 이웃한 구간 평균 사이를 이어서 추정한 값이고, 1%p 안팎으로 어긋날 수 있습니다.</li>
+          <li>연말정산을 신고한 근로소득자 전체가 대상입니다. 한 해 중간에 입사하거나 퇴사한 사람, 아르바이트처럼 짧게 일한 사람도 들어 있어서, 1년 내내 일한 정규직끼리 비교할 때보다 순위가 높게 나옵니다.</li>
+          <li>기준 금액은 비과세 소득을 뺀 세전 총급여입니다. 사업소득이나 금융소득은 들어 있지 않습니다.</li>
+          <li>가장 최근에 공개된 2024년 소득 자료입니다. 다음 자료가 나오면 바꿉니다.</li>
+        </ul>
+      </section>
+    </main>
+    <!--@footer-->
+    <script type="module" src="/src/pages/rank.jsx"></script>
+  </body>
+</html>

@@ -88,3 +88,31 @@ describe('퇴직금', () => {
     expect(t.localTax).toBe(387_500)
   })
 })
+
+import { topPercent, bandAverage } from './rank.js'
+import { INCOME_BANDS, INCOME_PEOPLE, INCOME_MEAN } from '../data/incomePercentiles.js'
+
+describe('연봉 순위', () => {
+  it('자료 자체: 109개 구간, 금액은 내림차순, 국세청 합계와 일치', () => {
+    expect(INCOME_BANDS).toHaveLength(109)
+    expect(INCOME_BANDS.at(-1)[1]).toBe(100)
+    expect(INCOME_BANDS.every((b, i) => i === 0 || b[2] <= INCOME_BANDS[i - 1][2])).toBe(true)
+    expect(INCOME_PEOPLE).toBe(21_078_535)
+    expect(Math.round(INCOME_MEAN / 10000)).toBe(4475)
+    expect(Math.round(bandAverage(10) / 10000)).toBe(9117)
+    expect(Math.round(bandAverage(50) / 10000)).toBe(3417)
+  })
+  it('구간 평균을 넣으면 그 구간 한가운데 순위', () => {
+    expect(topPercent(bandAverage(10))).toBeCloseTo(9.5, 5)
+    expect(topPercent(bandAverage(50))).toBeCloseTo(49.5, 5)
+  })
+  it('금액이 클수록 순위가 높고, 양끝은 범위를 벗어나지 않는다', () => {
+    const xs = [5e6, 2e7, 3e7, 4e7, 6e7, 1e8, 2e8, 5e8].map((s) => topPercent(s))
+    expect(xs.every((x, i) => i === 0 || x < xs[i - 1])).toBe(true)
+    expect(topPercent(5e9)).toBe(0.1)
+    expect(topPercent(0)).toBe(100)
+    expect(topPercent(1000)).toBe(100)
+    expect(topPercent(1e8)).toBeGreaterThan(7)
+    expect(topPercent(1e8)).toBeLessThan(8) // 총급여 1억 초과는 전체의 7.33% (국세청 통계 인용 보도)
+  })
+})

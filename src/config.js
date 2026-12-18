@@ -35,7 +35,7 @@ export const AD_SLOTS = {
  * 주의: 광고사마다 "광고를 봐야 내용이 열리는" 배치를 금지하거나 전용 상품으로만 허용합니다. 넣기 전에 해당 광고사 정책을 확인하세요.
  */
 export const GATE = {
-  pages: ['salary', 'severance'], // 'annual-leave' 도 넣을 수 있습니다
+  pages: ['rank', 'salary', 'severance'], // 'annual-leave' 도 넣을 수 있습니다
   seconds: 5,
   unlockMinutes: 10,
 }

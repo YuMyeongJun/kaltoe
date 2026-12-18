@@ -9,54 +9,13 @@
   </head>
   <body>
     <!--@header-->
-    <main id="main" class="container">
+    <main id="main" class="wrap">
       <div class="page-head">
         <h1>연봉 실수령액 계산기</h1>
         <p>4대보험과 소득세를 빼고 매달 통장에 들어오는 금액을 2027년 기준으로 계산합니다.</p>
       </div>
 
-      <div class="calc">
-        <div class="calc__side">
-        <form class="well fields" id="form" novalidate>
-          <fieldset>
-            <legend>입력 기준</legend>
-            <div class="seg">
-              <input type="radio" name="basis" id="basis-year" value="year" checked /><label for="basis-year">연봉</label>
-              <input type="radio" name="basis" id="basis-month" value="month" /><label for="basis-month">월급</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="amount" id="amount-label">연봉(세전)</label>
-            <div class="unit"><input class="input input--num" id="amount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="4,000" aria-describedby="amount-hint" /><span>만원</span></div>
-            <p class="field__hint" id="amount-hint"></p>
-          </div>
-          <label class="check" id="severance-wrap"><input type="checkbox" id="severance-in" name="sev" />퇴직금이 연봉에 포함됨 (13으로 나눔)</label>
-          <div class="field">
-            <label for="nontax">비과세액(월)</label>
-            <div class="unit"><input class="input input--num" id="nontax" name="nontax" type="text" inputmode="numeric" autocomplete="off" value="200,000" /><span>원</span></div>
-            <p class="field__hint">식대는 월 20만원까지 세금을 매기지 않습니다.</p>
-          </div>
-          <div class="field field--pair">
-            <div class="field">
-              <label for="dependents">부양가족 수(본인 포함)</label>
-              <select class="input" id="dependents" name="dep"></select>
-            </div>
-            <div class="field">
-              <label for="children">8세~20세 자녀 수</label>
-              <select class="input" id="children" name="child"></select>
-            </div>
-          </div>
-        </form>
-        <div class="ad" data-ad="side"></div>
-        </div>
-
-        <section class="ledger" aria-live="polite" aria-labelledby="result-title">
-          <div class="ledger__head"><h2 id="result-title">급여 명세</h2><span id="result-meta"></span></div>
-          <div id="result"><p class="ledger__empty">연봉을 넣으면 실수령액이 계산됩니다.</p></div>
-          <div class="btn-row"><button class="btn btn--quiet" type="button" id="copy-link">이 결과 링크 복사</button></div>
-          <div id="ask"></div>
-        </section>
-      </div>
+      <div id="app"><noscript><p class="ledger__empty">이 계산기는 자바스크립트를 켜야 동작합니다.</p></noscript></div>
 
       <div class="ad" data-ad="inline"></div>
 
@@ -68,6 +27,6 @@
       <!--@salary-notes-->
     </main>
     <!--@footer-->
-    <script type="module" src="/src/pages/salary.js"></script>
+    <script type="module" src="/src/pages/salary.jsx"></script>
   </body>
 </html>
