@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!--@head-->
+    <title>퇴직금 계산기: 퇴직금과 퇴직소득세 | 칼퇴계산기</title>
+    <meta name="description" content="입사일, 퇴사일, 최근 급여를 넣으면 평균임금 기준 퇴직금과 퇴직소득세를 뺀 예상 수령액을 계산합니다." />
+    <meta property="og:title" content="퇴직금 계산기" />
+    <meta property="og:description" content="입사일, 퇴사일, 최근 급여로 퇴직금과 퇴직소득세를 계산합니다." />
+  </head>
+  <body>
+    <!--@header-->
+    <main id="main" class="container">
+      <div class="page-head">
+        <h1>퇴직금 계산기</h1>
+        <p>최근 3개월 평균임금으로 퇴직금을 계산하고, 퇴직소득세를 뺀 예상 수령액을 보여 줍니다.</p>
+      </div>
+
+      <div class="calc">
+        <form class="well fields" id="form" novalidate>
+          <div class="field field--pair">
+            <div class="field">
+              <label for="hire">입사일</label>
+              <input class="input" id="hire" name="hire" type="date" required />
+            </div>
+            <div class="field">
+              <label for="last">마지막 근무일</label>
+              <input class="input" id="last" name="last" type="date" required />
+            </div>
+          </div>
+          <p class="field__hint" id="date-hint"></p>
+          <div class="field">
+            <label for="wage">월 급여(세전)</label>
+            <div class="unit"><input class="input input--num" id="wage" name="wage" type="text" inputmode="numeric" autocomplete="off" aria-describedby="wage-hint" /><span>원</span></div>
+            <p class="field__hint" id="wage-hint">퇴사 전 3개월 동안 매달 받은 기본급과 고정 수당입니다.</p>
+          </div>
+          <div class="field">
+            <label for="bonus">연간 상여금</label>
+            <div class="unit"><input class="input input--num" id="bonus" name="bonus" type="text" inputmode="numeric" autocomplete="off" /><span>원</span></div>
+            <p class="field__hint">퇴사 전 1년 동안 받은 상여금 합계. 없으면 비워 둡니다.</p>
+          </div>
+          <div class="field">
+            <label for="leavepay">연차수당</label>
+            <div class="unit"><input class="input input--num" id="leavepay" name="leavepay" type="text" inputmode="numeric" autocomplete="off" /><span>원</span></div>
+            <p class="field__hint">퇴사 전 1년 동안 받은 연차수당. 없으면 비워 둡니다.</p>
+          </div>
+        </form>
+
+        <section class="ledger" aria-live="polite" aria-labelledby="result-title">
+          <div class="ledger__head"><h2 id="result-title">퇴직금 명세</h2><span id="result-meta"></span></div>
+          <div id="result"><p class="ledger__empty">입사일, 마지막 근무일, 월 급여를 넣으면 계산됩니다.</p></div>
+          <div id="ask"></div>
+        </section>
+      </div>
+
+      <div class="ad" data-ad="inline"></div>
+
+      <section class="section prose">
+        <h2>계산 기준</h2>
+        <ul>
+          <li>퇴직금은 1일 평균임금에 30일을 곱하고, 여기에 재직일수를 365로 나눈 값을 곱합니다.</li>
+          <li>1일 평균임금은 퇴직일 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수(89일~92일)로 나눈 금액입니다. 연간 상여금과 연차수당은 12분의 3만 넣습니다.</li>
+          <li>재직일수는 입사일부터 마지막 근무일까지입니다. 1년 이상 일하고, 주 15시간 이상 근무해야 퇴직금이 생깁니다.</li>
+          <li>평균임금이 통상임금보다 적으면 통상임금으로 계산합니다. 이 계산기는 평균임금만 씁니다.</li>
+        </ul>
+        <h3>퇴직소득세</h3>
+        <ul>
+          <li>퇴직금에서 근속연수공제를 빼고, 12를 곱해 근속연수로 나눈 환산급여를 구합니다.</li>
+          <li>환산급여에서 환산급여공제를 뺀 과세표준에 종합소득세율을 적용한 뒤, 다시 근속연수를 곱해 12로 나눕니다. 지방소득세는 그 10%입니다.</li>
+          <li>퇴직금을 개인형 퇴직연금(IRP) 계좌로 받으면 세금은 그 돈을 찾을 때까지 미뤄집니다.</li>
+        </ul>
+        <p class="source">근거: <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조" rel="noopener">근로자퇴직급여 보장법 제8조</a>, <a href="https://www.law.go.kr/법령/소득세법/제48조" rel="noopener">소득세법 제48조(퇴직소득공제)</a></p>
+      </section>
+    </main>
+    <!--@footer-->
+    <script type="module" src="/src/pages/severance.js"></script>
+  </body>
+</html>

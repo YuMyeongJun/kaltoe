@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!--@head-->
+    <title>회식 정산 계산기: 1차, 2차 더치페이 | 칼퇴계산기</title>
+    <meta name="description" content="1차와 2차 참석자가 달라도 누가 누구에게 얼마를 보내면 되는지 정리하고, 링크로 공유합니다." />
+    <meta property="og:title" content="회식 정산 계산기" />
+    <meta property="og:description" content="1차와 2차 참석자가 달라도 누가 누구에게 얼마를 보내면 되는지 정리합니다." />
+  </head>
+  <body>
+    <!--@header-->
+    <main id="main" class="container">
+      <div class="page-head">
+        <h1>회식 정산</h1>
+        <p>차수마다 참석한 사람끼리 나누고, 송금 횟수가 가장 적게 정리합니다.</p>
+      </div>
+
+      <div class="calc">
+        <form class="well fields" id="form" novalidate>
+          <fieldset>
+            <legend>참석자</legend>
+            <ul class="list" id="people"></ul>
+            <div class="btn-row"><button class="btn btn--quiet" type="button" id="add-person">사람 추가</button></div>
+          </fieldset>
+          <fieldset>
+            <legend>결제 내역</legend>
+            <div id="rounds"></div>
+            <div class="btn-row"><button class="btn btn--quiet" type="button" id="add-round">차수 추가</button></div>
+          </fieldset>
+          <fieldset class="seg-field">
+            <legend>송금 단위</legend>
+            <div class="seg">
+              <input type="radio" name="unit" id="u1" value="1" /><label for="u1">1원</label>
+              <input type="radio" name="unit" id="u100" value="100" checked /><label for="u100">100원</label>
+              <input type="radio" name="unit" id="u1000" value="1000" /><label for="u1000">1,000원</label>
+            </div>
+            <p class="field__hint">단위에 맞춰 올림합니다. 남는 몇 원은 결제한 사람이 더 받습니다.</p>
+          </fieldset>
+        </form>
+
+        <section class="ledger" aria-live="polite" aria-labelledby="result-title">
+          <div class="ledger__head"><h2 id="result-title">보낼 돈</h2><span id="result-meta"></span></div>
+          <div id="result"><p class="ledger__empty">금액을 넣으면 정산 결과가 나옵니다.</p></div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="copy-text">정산 내용 복사</button>
+            <button class="btn btn--quiet" type="button" id="copy-link">링크 복사</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="ad" data-ad="inline"></div>
+
+      <section class="section prose">
+        <h2>정산 방식</h2>
+        <ul>
+          <li>차수마다 그 자리에 있던 사람 수로 똑같이 나눕니다. 2차에 안 간 사람은 2차 금액을 내지 않습니다.</li>
+          <li>여러 사람이 나눠 결제했어도 각자 낸 돈과 내야 할 돈의 차이만 계산해서 송금 횟수를 줄입니다.</li>
+          <li>입력한 내용은 서버로 보내지 않습니다. 링크 복사를 누르면 내용이 주소에 담기고, 그 링크를 받은 사람은 같은 화면을 봅니다.</li>
+        </ul>
+      </section>
+    </main>
+    <!--@footer-->
+    <script type="module" src="/src/pages/split.js"></script>
+  </body>
+</html>

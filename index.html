@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <!--@head-->
+    <title>칼퇴계산기: 직장인 계산기 모음</title>
+    <meta name="description" content="연봉 실수령액, 퇴직금, 연차, 2027년 연휴, 회식 정산을 한곳에서 계산합니다." />
+    <meta property="og:title" content="칼퇴계산기: 직장인 계산기 모음" />
+    <meta property="og:description" content="연봉 실수령액, 퇴직금, 연차, 2027년 연휴, 회식 정산을 한곳에서 계산합니다." />
+  </head>
+  <body>
+    <!--@header-->
+    <main id="main" class="container">
+      <div class="page-head">
+        <h1>직장인 계산기</h1>
+        <p>월급에서 얼마가 빠지는지, 연차가 며칠 남았는지, 내년에 언제 길게 쉴 수 있는지 계산합니다.</p>
+      </div>
+
+      <dl class="clock" aria-live="off">
+        <div><dt>퇴근까지</dt><dd data-clock="off">-</dd></div>
+        <div><dt>월급날까지</dt><dd data-clock="pay">-</dd></div>
+        <div><dt>다음 공휴일까지</dt><dd data-clock="holiday">-</dd></div>
+      </dl>
+      <form class="clock-set" novalidate>
+        <div class="field">
+          <label for="off-time">퇴근 시각</label>
+          <input class="input" id="off-time" name="off" type="time" value="18:00" />
+        </div>
+        <div class="field">
+          <label for="pay-day">월급날</label>
+          <div class="unit"><input class="input input--num" id="pay-day" name="payday" type="text" inputmode="numeric" maxlength="2" value="25" autocomplete="off" /><span>일</span></div>
+        </div>
+      </form>
+
+      <ul class="index">
+        <li><a href="salary/"><b>실수령액</b><span>연봉이나 월급에서 4대보험과 세금을 빼고 통장에 들어오는 금액</span><i>2027년 기준</i></a></li>
+        <li><a href="severance/"><b>퇴직금</b><span>입사일과 퇴사일, 최근 급여로 계산하는 퇴직금과 퇴직소득세</span><i>평균임금 기준</i></a></li>
+        <li><a href="annual-leave/"><b>연차</b><span>입사일 기준으로 지금까지 생긴 연차와 다음 연차가 생기는 날</span><i>근로기준법 제60조</i></a></li>
+        <li><a href="holidays/"><b>2027 연휴</b><span>2027년 공휴일 전체와, 연차를 붙이면 길어지는 연휴</span><i>대체공휴일 포함</i></a></li>
+        <li><a href="split/"><b>회식 정산</b><span>1차, 2차 참석자가 달라도 누가 누구에게 얼마를 보낼지 정리</span><i>링크로 공유</i></a></li>
+      </ul>
+    </main>
+    <!--@footer-->
+    <script type="module" src="/src/pages/home.js"></script>
+  </body>
+</html>

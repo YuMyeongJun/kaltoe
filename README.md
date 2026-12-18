@@ -1,0 +1,41 @@
+# 칼퇴계산기
+
+직장인 계산기 모음. 서버 없이 브라우저에서만 계산하는 정적 사이트입니다(Vite, 프레임워크 없음).
+
+| 주소 | 내용 |
+| --- | --- |
+| `/` | 계산기 목록, 퇴근·월급날·다음 공휴일까지 남은 시간 |
+| `/salary/` | 연봉 실수령액 (2027년 4대보험 요율, 근로소득 간이세액표) |
+| `/severance/` | 퇴직금과 퇴직소득세 |
+| `/annual-leave/` | 입사일 기준 연차 |
+| `/holidays/` | 2027년 공휴일, 연차를 붙이면 길어지는 연휴 |
+| `/split/` | 회식 정산 (링크로 공유) |
+
+## 실행
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # 계산식 테스트 (간이세액표 공식 금액과 대조)
+npm run build    # dist/ 를 정적 호스팅에 올리면 끝
+```
+
+## 출시 전에 채울 것 (`src/config.js`)
+
+- `OPERATOR`: 개인정보처리방침에 표시되는 운영자 이름과 문의 이메일
+- `AD_SLOTS`, `ADSENSE_CLIENT`: 광고 자리 3곳(top, inline, bottom)에 넣을 광고. 자리마다 애드센스·카카오 애드핏·쿠팡 파트너스 중 하나를 고릅니다. 비워 두면 방문자에게는 아무것도 보이지 않습니다. 자리 위치는 `npm run dev` 화면이나 주소 끝에 `?ads=preview` 를 붙여 확인합니다.
+- `AI_ENDPOINT`: "이 결과 물어보기" 서버 주소. 비워 두면 화면에 나타나지 않습니다(`?ai=preview` 로 모양만 확인 가능). 서버는 아직 없습니다.
+- 애드센스를 쓰려면 승인 뒤 `public/ads.txt` 를 추가합니다.
+
+## 해마다 고칠 것
+
+- `src/data/rates.js`: 4대보험 요율, 간이세액표 산식, 퇴직소득세 공제. 각 항목의 `status` 가 `confirmed` 가 아닌 것은 법령 개정이 끝나면 다시 확인합니다(2026-12-18 기준: 장기요양보험료율은 결정됐지만 시행령 미개정, 고용보험료율 인상안은 미확정, 건강보험 보험료 상한은 2027년 고시 전).
+- `src/data/holidays.js`: 공휴일 목록. 임시공휴일이 지정되면 추가합니다.
+- 간이세액표가 개정되면 `src/calc/salary.test.js` 의 표본 금액을 새 표에서 옮겨 적고 `npm test` 로 맞는지 봅니다.
+
+## 구조
+
+- `partials/`: 모든 페이지가 함께 쓰는 머리말·꼬리말. `vite.config.js` 가 빌드할 때 끼워 넣습니다.
+- `src/calc/`: 계산식(화면과 분리, 테스트 대상). `src/build/`: 빌드할 때 HTML 로 만들어 넣는 표.
+- `src/pages/`: 페이지별 화면 코드. `src/ui/`: 광고 자리, 숫자·날짜 표시, 결과 물어보기.
+- `.github/workflows/deploy-pages.yml`: `main` 에 푸시하면 테스트·빌드 후 GitHub Pages 에 배포. 처음 한 번 저장소 Settings → Pages → Source 를 GitHub Actions 로 바꿉니다.
