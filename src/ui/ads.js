@@ -65,25 +65,40 @@ const fill = {
   },
 }
 
+// 이 자리에 실제 광고가 설정돼 있는가
+export function slotConfigured(name) {
+  const c = pick(name)
+  if (!c) return false
+  if (c.provider === 'adsense') return Boolean(ADSENSE_CLIENT && c.slot)
+  if (c.provider === 'adfit') return Boolean(c.unit)
+  if (c.provider === 'coupang') return Boolean(c.id && c.trackingCode)
+  return false
+}
+// 광고가 설정돼 있거나, 자리표시를 보여 주는 미리보기 상태인가
+export const slotReady = (name) => slotConfigured(name) || preview
+
+// 자리 하나를 채운다. 채웠으면 true.
+export function fillAd(el) {
+  const c = pick(el.dataset.ad)
+  if (!c || el.classList.contains('is-on')) return false
+  el.style.setProperty('--ad-w', `${c.width}px`)
+  el.style.setProperty('--ad-h', `${c.height}px`)
+  const box = document.createElement('div')
+  box.className = 'ad__box'
+  if (fill[c.provider]?.(box, c)) {
+    const label = document.createElement('span')
+    label.className = 'ad__label'
+    label.textContent = '광고'
+    el.append(label, box)
+  } else if (preview) {
+    box.classList.add('ad__box--empty')
+    box.textContent = `광고 자리 (${el.dataset.ad}, ${c.width}×${c.height})`
+    el.append(box)
+  } else return false
+  el.classList.add('is-on')
+  return true
+}
+
 export function mountAds() {
-  document.querySelectorAll('.ad[data-ad]').forEach((el) => {
-    const c = pick(el.dataset.ad)
-    if (!c) return
-    el.style.setProperty('--ad-w', `${c.width}px`)
-    el.style.setProperty('--ad-h', `${c.height}px`)
-    const box = document.createElement('div')
-    box.className = 'ad__box'
-    if (fill[c.provider]?.(box, c)) {
-      const label = document.createElement('span')
-      label.className = 'ad__label'
-      label.textContent = '광고'
-      el.append(label, box)
-      el.classList.add('is-on')
-    } else if (preview) {
-      box.classList.add('ad__box--empty')
-      box.textContent = `광고 자리 (${el.dataset.ad}, ${c.width}×${c.height})`
-      el.append(box)
-      el.classList.add('is-on')
-    }
-  })
+  document.querySelectorAll('.ad[data-ad]').forEach(fillAd)
 }

@@ -1,18 +1,39 @@
+/* 디자인 값. Astryx 디자인 시스템(astryx.atmeta.com) 기본 테마의 색·모서리·그림자·크기 값을 따른다. */
 :root {
   color-scheme: light;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1120px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97% 0.007 86); --color-paper-2: oklch(94% 0.010 86); --color-paper-3: oklch(91% 0.012 84);
-  --color-ink: oklch(16% 0.012 280); --color-ink-2: oklch(29% 0.011 280); --color-muted: oklch(48% 0.010 75);
-  --color-rule: oklch(85% 0.009 85); --color-rule-2: oklch(64% 0.010 80);
-  --color-accent: oklch(49% 0.130 152); --color-accent-ink: oklch(98% 0.005 88); --color-focus: oklch(52% 0.135 152);
-  --font-display: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 4px; --shadow-card: none;
-  --tracking-display: -0.02em; --control-h: 40px; --display-weight: 800;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.0625rem; --text-xl: 1.25rem; --text-2xl: 1.5rem; --text-3xl: 1.8125rem; --text-5xl: 2.625rem;
+  --text-display: 1.8125rem; --text-section: 1.25rem; --text-title: 1.0625rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 125ms; --dur-short: 300ms;
+  --container: 1120px; --gutter: 32px; --gap-columns: 24px;
+  --z-base: 1; --z-toast: 500;
+
+  --color-paper: #f1f4f7;      /* 페이지 바탕 */
+  --color-surface: #ffffff;    /* 카드 */
+  --color-paper-2: #e9edf1;    /* 옅은 바탕(선택 트랙, 표 머리) */
+  --color-paper-3: #dfe5ea;
+  --color-ink: #0a1317;        /* 본문 */
+  --color-ink-2: #1c2b33;
+  --color-muted: #445564;      /* 보조 글자 */
+  --color-rule: #e3e8ed;       /* 옅은 선 */
+  --color-rule-2: #ccd3db;     /* 카드·구분 선 */
+  --color-control: #878d95;    /* 입력 칸 테두리 */
+  --color-accent: #0064e0;
+  --color-accent-hover: #0457cb;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #d9ebfe;  /* 강조 배경 */
+  --color-accent-text: #042f97;
+  --color-focus: #0064e0;
+  --color-error: #c80a28;
+  --color-success: #0d8626;
+  --color-overlay-hover: rgba(5, 54, 89, 0.05);
+  --color-overlay-pressed: rgba(5, 54, 89, 0.1);
+
+  --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+  --font-body: var(--font-display);
+  --radius-inner: 4px; --radius-element: 8px; --radius-card: 12px; --radius-pill: 9999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+  --tracking-display: -0.01em; --display-weight: 600; --control-h: 40px;
 }

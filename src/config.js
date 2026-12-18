@@ -6,7 +6,7 @@ export const OPERATOR = { name: '', email: '' }
 
 /*
  * 광고 자리 설정.
- * 자리(top·inline·bottom)마다 광고사를 하나 고릅니다. provider 가 'none' 이면 방문자에게는 아무것도 보이지 않고,
+ * 자리(top·side·inline·bottom·gate)마다 광고사를 하나 고릅니다. provider 가 'none' 이면 방문자에게는 아무것도 보이지 않고,
  * 개발 서버(npm run dev)나 주소 끝에 ?ads=preview 를 붙였을 때만 점선 자리표시가 보입니다.
  *
  *   애드센스      { provider: 'adsense', slot: '1234567890' }            + 아래 ADSENSE_CLIENT
@@ -21,6 +21,23 @@ export const AD_SLOTS = {
   top: { provider: 'none', width: 728, height: 90, mobile: { provider: 'none', width: 320, height: 100 } },
   inline: { provider: 'none', width: 680, height: 140, mobile: { provider: 'none', width: 320, height: 100 } },
   bottom: { provider: 'none', width: 728, height: 90, mobile: { provider: 'none', width: 320, height: 100 } },
+  // 계산기 입력 카드 아래
+  side: { provider: 'none', width: 300, height: 250 },
+  // "결과 보기"를 눌렀을 때 결과보다 먼저 보이는 광고 (아래 GATE 참고)
+  gate: { provider: 'none', width: 336, height: 280, mobile: { provider: 'none', width: 300, height: 250 } },
+}
+
+/*
+ * 결과 보기 전 광고.
+ * pages 에 적은 계산기는 결과를 바로 보여 주지 않고 "결과 보기" 버튼을 먼저 보여 줍니다. 누르면 gate 자리의 광고가
+ * seconds 초 동안 보인 뒤 결과가 열리고, 한 번 열면 unlockMinutes 분 동안은 다시 묻지 않습니다.
+ * gate 자리에 광고를 설정하지 않으면 이 단계 없이 결과가 바로 나옵니다(광고도 없이 기다리게 하지 않기 위해).
+ * 주의: 광고사마다 "광고를 봐야 내용이 열리는" 배치를 금지하거나 전용 상품으로만 허용합니다. 넣기 전에 해당 광고사 정책을 확인하세요.
+ */
+export const GATE = {
+  pages: ['salary', 'severance'], // 'annual-leave' 도 넣을 수 있습니다
+  seconds: 5,
+  unlockMinutes: 10,
 }
 
 /*

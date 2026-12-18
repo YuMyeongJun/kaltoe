@@ -1,6 +1,7 @@
 import { boot, mountAsk, readQuery, writeQuery } from '../ui/shell.js'
 import { severance } from '../calc/severance.js'
 import { won, num, parseNum, parseDate, bindMoneyInput } from '../ui/format.js'
+import { gateLocked, mountGate } from '../ui/gate.js'
 
 boot()
 
@@ -40,6 +41,10 @@ function render() {
     return empty('날짜를 다시 넣어 주세요.')
   }
   writeQuery({ hire: hire.value, last: lastDay.value, wage: wage.value, bonus: bonus.value, leavepay: leavepay.value })
+  if (gateLocked('severance')) {
+    $('result-meta').textContent = ''
+    return mountGate(result, '퇴직금 계산이 끝났습니다', render)
+  }
   const r = severance({ hire: h, last: l, monthlyWage: w, annualBonus: parseNum(bonus.value), leavePay: parseNum(leavepay.value) })
   last = r
   $('result-meta').textContent = `재직 ${num(r.days)}일`

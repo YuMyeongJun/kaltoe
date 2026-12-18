@@ -10,9 +10,17 @@ const offInput = document.getElementById('off-time')
 const payInput = document.getElementById('pay-day')
 const out = Object.fromEntries([...document.querySelectorAll('[data-clock]')].map((el) => [el.dataset.clock, el]))
 
+// 퇴근 시각: 오후 3시부터 밤 10시까지 30분 단위
+for (let m = 15 * 60; m <= 22 * 60; m += 30) {
+  const hh = Math.floor(m / 60)
+  const mm = String(m % 60).padStart(2, '0')
+  offInput.add(new Option(`오후 ${hh - 12}:${mm}`, `${hh}:${mm}`))
+}
+offInput.value = '18:00'
+
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || '{}')
-  if (/^\d{2}:\d{2}$/.test(saved.off)) offInput.value = saved.off
+  if ([...offInput.options].some((o) => o.value === saved.off)) offInput.value = saved.off
   if (saved.payday >= 1 && saved.payday <= 31) payInput.value = saved.payday
 } catch {}
 
@@ -22,6 +30,7 @@ const save = () => {
     localStorage.setItem(KEY, JSON.stringify({ off: offInput.value, payday: payday() }))
   } catch {}
 }
+const offLabel = () => offInput.selectedOptions[0]?.text ?? ''
 const set = (el, main, sub) => {
   const html = `${main}${sub ? `<small>${sub}</small>` : ''}`
   if (el.innerHTML !== html) el.innerHTML = html
@@ -38,13 +47,13 @@ function tick() {
   const weekend = now.getDay() === 0 || now.getDay() === 6
   if (holidayToday) set(out.off, '쉬는 날', holidayToday.name)
   else if (weekend) set(out.off, '주말', '월요일에 다시 셉니다')
-  else if (now >= off) set(out.off, '퇴근', `${offInput.value} 지남`)
+  else if (now >= off) set(out.off, '퇴근', `${offLabel()} 지남`)
   else {
     const s = Math.floor((off - now) / 1000)
     const hh = Math.floor(s / 3600)
     const mm = Math.floor((s % 3600) / 60)
     const ss = s % 60
-    set(out.off, `${hh ? `${hh}시간 ` : ''}${mm}분 ${String(ss).padStart(2, '0')}초`, `${offInput.value} 퇴근 기준`)
+    set(out.off, `${hh ? `${hh}시간 ` : ''}${mm}분 ${String(ss).padStart(2, '0')}초`, `${offLabel()} 퇴근 기준`)
   }
 
   // 월급날까지: 그 달에 없는 날짜(31일 등)는 말일로 본다.
@@ -60,7 +69,7 @@ function tick() {
   else set(out.holiday, '-', '공휴일 목록을 새해 기준으로 바꿔야 합니다')
 }
 
-offInput.addEventListener('input', () => { save(); tick() })
+offInput.addEventListener('change', () => { save(); tick() })
 payInput.addEventListener('input', () => { save(); tick() })
 tick()
 setInterval(tick, 1000)

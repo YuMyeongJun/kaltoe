@@ -1,6 +1,7 @@
 import { boot, mountAsk, readQuery, writeQuery } from '../ui/shell.js'
 import { leaveSchedule } from '../calc/leave.js'
 import { parseDate, iso, dateKo } from '../ui/format.js'
+import { gateLocked, mountGate } from '../ui/gate.js'
 
 boot()
 
@@ -39,6 +40,11 @@ function render() {
     return
   }
   writeQuery({ hire: hire.value, asof: asof.value === iso(new Date()) ? '' : asof.value })
+  if (gateLocked('annual-leave')) {
+    meta.textContent = ''
+    scheduleSection.hidden = true
+    return mountGate(result, '연차 계산이 끝났습니다', render)
+  }
   const s = leaveSchedule(h, a)
   last = s
   meta.textContent = `${dateKo(a)} 기준`

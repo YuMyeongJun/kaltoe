@@ -2,6 +2,7 @@ import { boot, mountAsk, readQuery, writeQuery, copyText } from '../ui/shell.js'
 import { takeHome } from '../calc/salary.js'
 import { RATES } from '../data/rates.js'
 import { won, parseNum, bindMoneyInput } from '../ui/format.js'
+import { gateLocked, mountGate } from '../ui/gate.js'
 
 boot()
 
@@ -59,6 +60,10 @@ function render() {
     return
   }
   if (isYear) hint.textContent = `월 ${won(monthlyGross)}${sevIn.checked ? ' (퇴직금 제외)' : ''}`
+  if (gateLocked('salary')) {
+    $('result-meta').textContent = ''
+    return mountGate(result, '실수령액 계산이 끝났습니다', render)
+  }
   const r = takeHome({
     monthlyGross,
     nontax: Math.min(parseNum(nontax.value), monthlyGross),
